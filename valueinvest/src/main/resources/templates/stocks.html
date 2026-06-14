@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>주식 목록</title>
+</head>
+<body>
+
+<h2>주식 목록</h2>
+
+<form action="/search" method="get">
+
+    <input
+            type="text"
+            name="keyword"
+            placeholder="종목 검색">
+
+    <button type="submit">
+        검색
+    </button>
+
+    <button
+            type="button"
+            onclick="location.href='/stocks'">
+        전체목록
+    </button>
+
+</form>
+
+<table border="1">
+    <tr>
+        <th>종목코드</th>
+        <th>종목명</th>
+        <th>현재가</th>
+        <th>시가총액</th>
+        <th>시장구분</th>
+    </tr>
+
+    <tr th:each="stock : ${stocks}">
+        <td th:text="${stock.stockCode}"></td>
+        <td th:text="${stock.stockName}"></td>
+        <td th:text="${stock.price}"></td>
+        <td th:text="${stock.marketCap}"></td>
+        <td th:text="${stock.marketType}"></td>
+    </tr>
+
+</table>
+
+</body>
+</html>
